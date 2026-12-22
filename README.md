@@ -40,7 +40,7 @@ Hindu scriptures are scattered across PDFs, scans and separate websites, often w
 
 ## Run locally
 
-You need Node.js 18.17 or later.
+You need Node.js 24.
 
 ```bash
 git clone https://github.com/MR-Shivam-Tiwari/ShastraSangrah.git
