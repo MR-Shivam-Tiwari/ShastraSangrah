@@ -57,6 +57,15 @@ Reading works without any configuration. The book request, bug report and contac
 NEXT_PUBLIC_API_URL=https://your-backend.example.com
 ```
 
+The admin area at `/vedadmin` stays closed until these two server-only variables are set:
+
+```bash
+ADMIN_PASSWORD=at-least-12-characters
+ADMIN_SESSION_SECRET=at-least-32-random-characters   # openssl rand -hex 32
+```
+
+This login protects the admin pages only. The backend must do its own check before it returns or deletes any submissions.
+
 ## Project structure
 
 ```text

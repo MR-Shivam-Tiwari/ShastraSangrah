@@ -1,19 +1,27 @@
 'use client';
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
 
 export default function Home() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const router = useRouter();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (password === '8080') {
-      localStorage.setItem('authenticated', 'true'); // Store authentication state
-      router.push('/vedadmin/dashboard');
-    } else {
-      setError('Incorrect password. Please try again.');
+    setError('');
+    try {
+      const response = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      if (response.ok) {
+        window.location.assign('/vedadmin/dashboard');
+        return;
+      }
+      const data = await response.json();
+      setError(data.error);
+    } catch {
+      setError('Could not sign in. Please try again.');
     }
   };
 
