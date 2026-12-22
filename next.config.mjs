@@ -20,6 +20,9 @@ const nextConfig = {
     ],
   },
   webpack: (config) => {
+    // pdfjs-dist only needs the optional native "canvas" package to draw PDFs in Node.
+    config.resolve.alias.canvas = false;
+
     // Adding a rule to handle .epub files
     config.module.rules.push({
       test: /\.epub$/,
